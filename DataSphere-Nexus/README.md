@@ -1,94 +1,157 @@
 # DataSphere Nexus
 
-**A ready-to-run full-stack JPA learning dashboard** built with React, Spring Boot, Spring Data JPA, Hibernate, and MySQL.
+**A Docker-ready Full-Stack JPA Learning & Employee Management Dashboard**
 
-DataSphere Nexus is a small employee database management app with a glassmorphic interface. It demonstrates database concepts through real working UI actions rather than isolated code examples.
+DataSphere Nexus is a full-stack employee and department management application built to demonstrate practical **Spring Data JPA, Hibernate, and MySQL concepts** through real application workflows.
 
-## Run it (no project configuration required)
+It combines a modern React interface with a Spring Boot REST API and a MySQL database. Instead of learning database concepts through isolated code examples, you can explore them through working features such as employee CRUD operations, dynamic filtering, pagination, sorting, auditing, and optimistic locking.
 
-### Requirement
-Install and start **Docker Desktop**. Make sure Docker Desktop is running.
+## Application Preview
 
-### Start the complete application
+### 1. Enterprise Dashboard
+
+Overview of employee records, department statistics, average salary, backend connectivity, and workforce distribution.
+
+![DataSphere Nexus Dashboard](frontend/docs/screenshots/01-dashboard-overview.webp)
+
+### 2. Employee Directory
+
+Search, filter, sort, and manage employee records with pagination and individual record actions.
+
+![Employee Directory](frontend/docs/screenshots/02-employee-directory.webp)
+
+### 3. Add Employee
+
+Create employee records using a structured form with name, email, job title, annual salary, and department fields.
+
+![Add Employee Form](frontend/docs/screenshots/03-add-employee-form.webp)
+
+### 4. Employee Details Inspector
+
+Inspect employee information, including employee ID, email, department, salary, record version, creator, and timestamps.
+
+![Employee Details](frontend/docs/screenshots/04-employee-details-inspector.webp)
+
+---
+
+## Run the Complete Application with Docker
+
+### Requirements
+
+- Docker Desktop installed.
+- Docker Desktop running.
+
+**No local installation of Java, Maven, Node.js, or MySQL is required.**
+
+### Start the application
+
 1. Extract `DataSphere-Nexus.zip`.
-2. Open a terminal in the extracted `DataSphere-Nexus` folder.
+2. Open a terminal inside the extracted `DataSphere-Nexus` directory.
 3. Run:
 
 ```bash
 docker compose up --build
 ```
 
-Wait until the containers finish starting. Then open:
+4. Wait for the containers to finish starting.
+5. Open the application in your browser.
 
-- **Frontend:** http://localhost:5173
-- **Backend API:** http://localhost:8080/api/employees
-- **Health check:** http://localhost:8080/actuator/health
+### Application URLs
 
-No need to install Java, Maven, Node.js, or MySQL locally. Docker builds and runs all three services.
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Backend API | http://localhost:8080/api/employees |
+| Health Check | http://localhost:8080/actuator/health |
 
 ### Stop the application
-Press `Ctrl + C`, then run:
+
+Press `Ctrl + C` in the terminal, then run:
 
 ```bash
 docker compose down
 ```
 
-To stop and also delete the saved MySQL data:
+To stop the containers and permanently delete the saved MySQL data volume:
 
 ```bash
 docker compose down -v
 ```
 
-> `down -v` permanently deletes the local demo database volume.
+> **Warning:** `docker compose down -v` permanently deletes the local demo database volume. Your database records will be lost.
 
-## What you can do in the app
+---
 
-- Create, view, edit, and delete employee records.
-- Search by employee name or email.
-- Filter by department and minimum salary.
-- Sort by name, salary, or department.
-- Navigate through paginated results.
+## Application Features
+
+- Create, view, update, and delete employee records.
+- Search employees by name or email.
+- Filter employees by department and minimum salary.
+- Sort records by employee name, salary, or department.
+- Navigate through paginated employee records.
 - View dashboard statistics and department summaries.
-- See created/updated timestamps and auditor details.
-- Try optimistic locking using the entity version field.
-- Use a details panel to inspect an employee record.
+- Inspect employee details through a dedicated record inspector.
+- Track creation and modification timestamps.
+- View auditing information such as record creator.
+- Demonstrate optimistic locking through the entity version field.
+- Connect the React frontend with a Spring Boot REST API.
+- Persist employee and department data in MySQL.
 
-## JPA topics demonstrated
+## Spring Data JPA Concepts Demonstrated
 
-| Topic | Implementation |
+| JPA Topic | Implementation |
 |---|---|
-| Entity mapping | `@Entity`, `@Table`, `@Id`, `@GeneratedValue`, `@Column` |
-| Relationships | `@ManyToOne` Employee → Department |
+| Entity Mapping | `@Entity`, `@Table`, `@Id`, `@GeneratedValue`, `@Column` |
+| Relationships | `@ManyToOne` — Employee to Department |
 | Repository | `JpaRepository`, `JpaSpecificationExecutor` |
 | Pagination | `Pageable`, `PageRequest`, `Page` |
 | Sorting | Dynamic `Sort` |
-| Entity lifecycle | `@PrePersist`, `@PreUpdate`, `@PostLoad` |
-| Persistence context | Managed entity updates in `@Transactional` service methods |
+| Entity Lifecycle | `@PrePersist`, `@PreUpdate`, `@PostLoad` |
+| Persistence Context | Managed entity updates in `@Transactional` service methods |
 | Transactions | `@Transactional`, read-only dashboard query |
 | Auditing | `@CreatedDate`, `@LastModifiedDate`, `@CreatedBy`, `@LastModifiedBy` |
-| Dynamic queries | JPA `Specification` filters |
-| Entity graph/fetching | `@EntityGraph(attributePaths = "department")` |
-| Caching | Spring Cache `@Cacheable` and `@CacheEvict` |
-| Locking | `@Version` optimistic locking |
+| Dynamic Queries | JPA `Specification` filters |
+| Entity Graph | `@EntityGraph(attributePaths = "department")` |
+| Caching | Spring Cache `@Cacheable`, `@CacheEvict` |
+| Optimistic Locking | `@Version` |
 | Performance | DTO projection, pagination, fetch graph |
 
-## Demo database
+## Technology Stack
 
-The MySQL container creates the database and application user automatically:
+| Layer | Technology |
+|---|---|
+| Frontend | React.js, JavaScript, Vite |
+| UI | CSS, Responsive Design, Lucide Icons |
+| Backend | Java, Spring Boot |
+| ORM | Hibernate |
+| Persistence | Spring Data JPA |
+| Database | MySQL |
+| API | REST API |
+| Containerization | Docker, Docker Compose |
 
-- Database: `datasphere_db`
-- Username: `datasphere`
-- Password: `datasphere123`
-- MySQL port: `3306`
+## Demo Database Configuration
 
-The application seeds demo departments and employee records on first startup. MySQL data persists in a Docker volume.
+The MySQL container initializes the application database and user automatically.
 
-## Project structure
+| Configuration | Value |
+|---|---|
+| Database | `datasphere_db` |
+| Username | `datasphere` |
+| Password | `datasphere123` |
+| MySQL Port | `3306` |
+
+The application initializes demo departments and employee records on first startup. Database records persist in a Docker volume.
+
+**Note:** These are demonstration credentials for local development only.
+
+## Project Structure
 
 ```text
 DataSphere-Nexus/
+│
 ├── docker-compose.yml
 ├── README.md
+│
 ├── backend/
 │   ├── Dockerfile
 │   ├── pom.xml
@@ -100,11 +163,20 @@ DataSphere-Nexus/
 │       ├── entity/
 │       ├── repository/
 │       └── service/
+│
 └── frontend/
     ├── Dockerfile
     ├── nginx.conf
     ├── package.json
     ├── index.html
+    │
+    ├── docs/
+    │   └── screenshots/
+    │       ├── 01-dashboard-overview.webp
+    │       ├── 02-employee-directory.webp
+    │       ├── 03-add-employee-form.webp
+    │       └── 04-employee-details-inspector.webp
+    │
     └── src/
         ├── App.jsx
         ├── api.js
@@ -112,6 +184,30 @@ DataSphere-Nexus/
         └── styles.css
 ```
 
-## Notes
+## Learning Objectives
 
-This is a local learning/demo application, not a production deployment. It intentionally uses simple demo credentials and does not include authentication. The app is configured for Docker Desktop on Windows, macOS, and Linux.
+This project provides practical exposure to:
+
+- Building RESTful applications using Spring Boot.
+- Mapping Java entities to relational database tables.
+- Managing entity relationships with Spring Data JPA.
+- Understanding Hibernate and the persistence context.
+- Implementing transaction management and auditing.
+- Writing dynamic database queries.
+- Handling pagination, sorting, and filtering.
+- Understanding optimistic locking and entity versioning.
+- Integrating React with a Spring Boot backend.
+- Running a multi-container application using Docker Compose.
+
+## Important Notes
+
+DataSphere Nexus is a local learning and demonstration application, not a production deployment.
+
+- Authentication and authorization are not included.
+- Database credentials are intended only for local demonstration.
+- The application is designed to run using Docker Desktop on Windows, macOS, and Linux.
+
+---
+
+**DataSphere Nexus**  
+*Full-Stack Employee Management & Spring Data JPA Learning Platform*
